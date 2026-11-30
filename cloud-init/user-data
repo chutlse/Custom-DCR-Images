@@ -1,0 +1,14 @@
+#cloud-config
+
+users:
+  - name: packer
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    lock_passwd: false
+    plain_text_passwd: "PackerTempPassword123!"
+
+ssh_pwauth: true
+
+chpasswd:
+  expire: false
